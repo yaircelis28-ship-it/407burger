@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menu - Tomar Orden</title>
+
+  <!-- Firebase CDN (versión compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <h1>Haz tu pedido</h1>
+
+  <button onclick="enviarPedido('hamburguesa')">Enviar hamburguesa</button>
+
+  <script>
+    // Configuración Firebase (tuya)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBDnlu_0W5c8titpUItyc2lmto1LJmAVGc",
+      authDomain: "burger-32eb5.firebaseapp.com",
+      projectId: "burger-32eb5",
+      storageBucket: "burger-32eb5.firebasestorage.app",
+      messagingSenderId: "531037134906",
+      appId: "1:531037134906:web:7a2d9b33004a1efb8f1503",
+      measurementId: "G-YFMQHWKWRL"
+    };
+
+    // Inicializar Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // Función para enviar pedido a Firestore
+    function enviarPedido(item) {
+      db.collection("orders").add({
+        item: item,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+      })
+      .then(() => {
+        alert("Pedido enviado a cocina!");
+      })
+      .catch(error => {
+        alert("Error enviando pedido: " + error);
+      });
+    }
+  </script>
+
+</body>
+</html>
